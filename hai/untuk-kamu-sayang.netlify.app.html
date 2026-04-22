@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Untuk Kamu ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #1f1c2c, #928dab);
+  font-family: 'Segoe UI', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  color: white;
+  overflow: hidden;
+  text-align: center;
+}
+
+/* Container */
+.container {
+  max-width: 500px;
+  padding: 30px;
+  animation: fadeIn 2s ease;
+}
+
+/* Judul */
+h1 {
+  font-size: 2.2em;
+  margin-bottom: 20px;
+}
+
+/* Text */
+#text {
+  font-size: 1.2em;
+  line-height: 1.6em;
+  min-height: 100px;
+}
+
+/* Hint */
+.hint {
+  margin-top: 20px;
+  font-size: 0.8em;
+  opacity: 0.7;
+}
+
+/* Ending */
+#ending {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.8);
+  font-size: 45px;
+  opacity: 0;
+  transition: 1s;
+}
+
+.show {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+}
+
+/* Animasi */
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+/* Love jatuh */
+.heart {
+  position: absolute;
+  top: -10px;
+  font-size: 18px;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to { transform: translateY(100vh); }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3">
+</audio>
+
+<div class="container">
+  <h1>💖 Untuk Kamu 💖</h1>
+  <p id="text"></p>
+  <div class="hint">(klik untuk lanjut ya ❤️)</div>
+</div>
+
+<div id="ending">💖 I Love You 💖</div>
+
+<script>
+// ================= PESAN =================
+const messages = [
+  "Aku ga tau harus mulai dari mana...",
+  "Tapi yang jelas, aku bersyukur banget bisa kenal kamu ❤️",
+  "Dari sekian banyak hal di hidup aku...",
+  "Kamu adalah salah satu yang paling berharga 💕",
+  "Makasih ya, sudah selalu ada buat aku",
+  "Sudah sabar menghadapi aku",
+  "Dan sudah jadi alasan aku tersenyum setiap hari 😊",
+  "Aku mungkin ga sempurna...",
+  "Tapi aku akan selalu berusaha jadi yang terbaik buat kamu 💞",
+  "Aku harap kita bisa terus bersama...",
+  "Lewatin semuanya bareng-bareng 🤍",
+  "Karena jujur...",
+  "Aku ga mau kehilangan kamu",
+  "Aku sayang kamu ❤️"
+];
+
+let index = 0;
+let charIndex = 0;
+let isTyping = false;
+let started = false;
+
+// ================= TYPING =================
+function typeText() {
+  isTyping = true;
+
+  if (charIndex < messages[index].length) {
+    document.getElementById("text").innerHTML += messages[index].charAt(charIndex);
+    charIndex++;
+    setTimeout(typeText, 35);
+  } else {
+    isTyping = false;
+  }
+}
+
+// ================= KLIK =================
+document.body.addEventListener("click", () => {
+
+  if (!started) {
+    document.getElementById("music").play();
+    started = true;
+  }
+
+  const textEl = document.getElementById("text");
+
+  if (isTyping) {
+    textEl.innerHTML = messages[index];
+    isTyping = false;
+    return;
+  }
+
+  index++;
+  if (index < messages.length) {
+    textEl.innerHTML = "";
+    charIndex = 0;
+    typeText();
+  } else {
+    showEnding();
+  }
+});
+
+// ================= ENDING =================
+function showEnding() {
+  document.getElementById("ending").classList.add("show");
+}
+
+// mulai
+typeText();
+
+// ================= LOVE =================
+function createHeart(){
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerText = "❤️";
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (Math.random()*4+3)+"s";
+
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),6000);
+}
+
+setInterval(createHeart, 400);
+</script>
+
+</body>
+</html>
